@@ -96,7 +96,7 @@ In order to specify banner type you can add third param to the call:
 ``````js
 OutbidManager.getInstance().showBanner(this, OutbidBannerPostition.BOTTOM OutbidBannerSizes.BANNER);
 ```
-(Optional) banner callbacks:
+## (Optional) banner callbacks:
 ``````js
 OutbidManager.getInstance().setBannerListener(new OBBannerListener() {
    @Override
