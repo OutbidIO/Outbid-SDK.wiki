@@ -24,7 +24,7 @@ Add the following permissions under the manifast tag:
 <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-**(Optional)** If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
+**Optional** If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
 
 ```html
 <!-- Facebook audience -->
