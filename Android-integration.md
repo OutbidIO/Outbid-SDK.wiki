@@ -1,1 +1,110 @@
-ABCD
+## Prequisities
+
+* include google play services ads as a dependency in your project
+* Developing for android api 9 and above
+
+
+## Add outbid.jar to your project libs
+
+Download outbid.jar file and add it to your project libs folder.
+Make sure you have this line in your app level gradle file:
+
+```js
+dependencies {
+   compile fileTree(dir: 'libs', include: ['*.jar'])
+```
+
+AndroidManifest.xml:
+
+Add the following permissions under the manifast tag:
+```html
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+<uses-permission android:name="android.permission.INTERNET"/>
+```
+
+If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
+
+```html
+<!-- Facebook audience -->
+<activity android:name="com.facebook.ads.AudienceNetworkActivity"
+android:configChanges="keyboardHidden|orientation|screenSize" />
+```
+
+## sdk initialization
+
+In your first activity onCreate method add this call to initialize the sdk:
+
+```js
+OutbidManager.getInstance().init(this, "devId", "appId");
+```
+replace "devId" and "appId" with ids you receive from outbid team
+
+If you display interstitial ads in your app add this line after initialization - this will Cache ads for later use:
+```js
+OutbidManager.getInstance().loadInterstitial();
+```
+you must make this call if you wish to show interstitial ads in your app
+you only have to call this once
+
+## Interstitial ads:
+
+Show interstitial:
+
+```js
+if(OutbidManager.getInstance().isInterstitialAvailable())
+   OutbidManager.getInstance().showInterstitial();
+```
+isInterstitialAvailable return true if ad is available for display
+
+
+## (Optional) Interstitial callbacks:
+``````js
+OutbidManager.getInstance().setInterstitialAdListener(new OBInterstitialAdListener() {
+   @Override
+   public void onInterstitialLoaded() {
+       // code to be executed when interstitial ad loaded
+   }
+   @Override
+   public void onInterstitialFailedToLoad(int i) {
+       // code to be executed when interstitial ad failed to load.
+       // call Log.AdErrorCodes.getErrorDesc(i) to get the error desc
+   }
+   @Override
+   public void onInterstitialOpen() {
+       // code to be executed when interstitial ad opened
+   }
+   @Override
+   public void onInterstitialClosed() {
+       // code to be executed when interstitial ad closed
+   }
+});
+```
+## Banner ads:
+
+Show banner:
+``````js
+OutbidManager.getInstance().showBanner(this,OutbidBannerPostition.BOTTOM);
+```
+notice that the second param indicate what position in the screen to display the banner
+
+In order to specify banner type you can add third param to the call:
+``````js
+OutbidManager.getInstance().showBanner(this, OutbidBannerPostition.BOTTOM OutbidBannerSizes.BANNER);
+```
+(Optional) banner callbacks:
+``````js
+OutbidManager.getInstance().setBannerListener(new OBBannerListener() {
+   @Override
+   public void onBannerLoaded() {
+       // code to be executed when banner loaded and displayed on screen
+   }
+   @Override
+   public void onBannerFailedToLoad(int i) {
+       // code to be executed when banner failed to load
+       // to get the error desc call AdErrorCodes.getErrorDesc(i)
+   }
+});
+```
+## Monitor outbid flow:
+
+You can filter the log cat with “outbid” tag in order to monitor for sdk integration status and possible errors.
