@@ -1,3 +1,5 @@
+# Setting up your project
+
 ## Prequisities
 
 * include google play services ads as a dependency in your project
@@ -14,7 +16,7 @@ dependencies {
    compile fileTree(dir: 'libs', include: ['*.jar'])
 ```
 
-AndroidManifest.xml:
+## AndroidManifest.xml:
 
 Add the following permissions under the manifast tag:
 ```html
@@ -22,13 +24,15 @@ Add the following permissions under the manifast tag:
 <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
+**(Optional)** If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
 
 ```html
 <!-- Facebook audience -->
 <activity android:name="com.facebook.ads.AudienceNetworkActivity"
 android:configChanges="keyboardHidden|orientation|screenSize" />
 ```
+
+# Code integration
 
 ## sdk initialization
 
@@ -37,14 +41,15 @@ In your first activity onCreate method add this call to initialize the sdk:
 ```js
 OutbidManager.getInstance().init(this, "devId", "appId");
 ```
-replace "devId" and "appId" with ids you receive from outbid team
+**replace "devId" and "appId" with ids you receive from outbid team**
 
 If you display interstitial ads in your app add this line after initialization - this will Cache ads for later use:
 ```js
 OutbidManager.getInstance().loadInterstitial();
 ```
-you must make this call if you wish to show interstitial ads in your app
-you only have to call this once
+**you must make this call if you wish to show interstitial ads in your app**
+
+**you only have to call this once**
 
 ## Interstitial ads:
 
@@ -54,7 +59,7 @@ Show interstitial:
 if(OutbidManager.getInstance().isInterstitialAvailable())
    OutbidManager.getInstance().showInterstitial();
 ```
-isInterstitialAvailable return true if ad is available for display
+**isInterstitialAvailable return true if ad is available for display**
 
 
 ## (Optional) Interstitial callbacks:
