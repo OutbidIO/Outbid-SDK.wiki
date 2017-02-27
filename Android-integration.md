@@ -96,6 +96,12 @@ In order to specify banner type you can add third param to the call:
 ``````js
 OutbidManager.getInstance().showBanner(this, OutbidBannerPostition.BOTTOM OutbidBannerSizes.BANNER);
 ```
+
+To hide the banner use thi call:
+``````js
+OutbidManager.getInstance().hideBanner(this);
+```
+
 ## (Optional) banner callbacks:
 ``````js
 OutbidManager.getInstance().setBannerListener(new OBBannerListener() {
