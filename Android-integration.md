@@ -8,7 +8,7 @@
 
 ## Add outbid.jar to your project libs
 
-Download outbid.jar file and add it to your project libs folder.
+[Download](http://www.veedi.com/downloads/outbid_sdk/android/v1_1/outbidSDK.zip) outbid.jar file and add it to your project libs folder.
 Make sure you have this line in your app level gradle file:
 
 ```js
