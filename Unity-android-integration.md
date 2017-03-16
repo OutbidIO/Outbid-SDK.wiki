@@ -1,0 +1,115 @@
+# Setting up your project
+
+## Prequisities
+
+* Unity 4 and above
+* Google play services included in the project Admob plugin
+
+
+## Import outbid plugin
+
+* Download outbid unity package
+* Import the package into your project
+
+## AndroidManifest.xml:
+
+Add the following permissions under the manifast tag (if they dont exist):
+```html
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="ANDROID.PERMISSION.ACCESS_NETWORK_STATE"/>
+```
+
+**Optional** If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
+
+```html
+<!-- Facebook audience -->
+<activity android:name="com.facebook.ads.AudienceNetworkActivity"
+android:configChanges="keyboardHidden|orientation|screenSize" />
+```
+
+## sdk initialization
+
+* navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy:
+* Click on the “Outbid.prefab” file and insert the developrId and appId provided to you:
+
+## Interstitial ads:
+
+Preload interstitial:
+
+If you display interstitial ads in your app add this line at the start of your app - this will Cache ads for later use:
+
+```js
+Outbid.loadInterstitial ();
+```
+
+Show interstitial:
+
+
+```js
+if (Outbid.isInterstitalAvailable ())
+Outbid.showInterstitial ();
+```
+**Outbid.isInterstitalAvailable return true if ad is available for display**
+
+
+## (Optional) Interstitial callbacks:
+
+You can set the object which will receive callbacks about outbid ad load and presentation. if you dont set the object “Outbid” object will receive the callbacks and they will be catched by the “outbid.cs” script
+
+set object to receive interstitial callbacks
+
+```js
+Outbid.setInterstitialListener ("objectName");
+```
+
+Add this methods to the selected object attached script in order to catch the events:
+
+```js
+public void onInterstitialLoaded()
+       Debug.Log (" outbid | onInterstitialLoaded");
+
+// called when ad is opened
+public void onInterstitialOpen()
+       Debug.Log (" outbid | onInterstitialOpen");
+
+// called when ad failed to load. reason for failure 0 - no network connection, 1 - no fill, 2 - internal error
+public void onInterstitialFailedToLoad(int reason)
+       Debug.Log (" outbid | onInterstitialFailedToLoad " + reason);
+
+// called when ad is closed
+public void onInterstitialClosed()
+       Debug.Log (" outbid | onInterstitialClosed");
+```
+
+## Banner ads:
+
+// set object to receive banner callbacks
+
+```js
+Outbid.setBannerListener ("objectName");
+```
+
+To show a banner call this:
+
+```js
+// The method param indicate where should the banner appear on screen
+Outbid.showBanner (OutbidBannerPositions.BOTTOM);
+
+You can add second param which indicate which banner size to show:
+Outbid.showBanner(OutbidBannerPositions.BOTTOM,OutbidBannerSizes.BANNER);
+```
+
+## (Optional) banner callbacks:
+
+```js
+//called when banner is loaded and displayed on screen
+public void onBannerLoaded()
+	Debug.Log (" outbid | onBannerLoaded");
+
+// called when banner failed to load
+public void onBannerFailedToLoad(int reason)
+        Debug.Log (" outbid | onBannerFailedToLoad " + reason);
+```
+## Monitor outbid flow:
+
+You can filter the log cat with “outbid” tag in order to monitor for sdk integration status and possible errors.
