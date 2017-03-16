@@ -6,7 +6,7 @@ If you still didnt signed up for Outbid head over to [Outbid site](http://www.ou
 
 [Android integration](https://github.com/OutbidIO/Outbid-SDK/wiki/Android-integration)
 
-[Android-unity-plugin](https://github.com/OutbidIO/Outbid-SDK/wiki/Android-integration)
+[Android-unity-plugin](https://github.com/OutbidIO/Outbid-SDK/wiki/Unity-android-integration)
 
 
 
