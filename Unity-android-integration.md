@@ -47,7 +47,7 @@ Show interstitial:
 
 ```js
 if (Outbid.isInterstitalAvailable ())
-Outbid.showInterstitial ();
+      Outbid.showInterstitial ();
 ```
 **Outbid.isInterstitalAvailable return true if ad is available for display**
 
@@ -94,8 +94,11 @@ To show a banner call this:
 ```js
 // The method param indicate where should the banner appear on screen
 Outbid.showBanner (OutbidBannerPositions.BOTTOM);
+```
 
 You can add second param which indicate which banner size to show:
+
+```js
 Outbid.showBanner(OutbidBannerPositions.BOTTOM,OutbidBannerSizes.BANNER);
 ```
 
