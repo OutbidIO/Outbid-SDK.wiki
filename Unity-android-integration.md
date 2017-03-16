@@ -11,6 +11,18 @@
 * Download outbid unity package
 * Import the package into your project
 
+**Right click on your project Assets folder and click “import package” -> “Custom Package”**
+**Navigate to the downloaded “outbid.unityPackage” and click it**
+
+![](http://www.veedi.com/files/mobile/github/integrationImages/image03.png)
+
+
+
+**Make sure all files are selected and click import**
+
+![](http://www.veedi.com/files/mobile/github/integrationImages/image02.png)
+
+
 ## AndroidManifest.xml:
 
 Add the following permissions under the manifast tag (if they dont exist):
@@ -31,10 +43,16 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 
 * navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy:
 
-![Right click on your project Assets folder and click “import package” -> “Custom Package” Navigate to the downloaded “outbid.unityPackage” and click it](http://imgur.com/a/gQa6H)
+**The prefab will initiallize the outbid sdk**
 
+![](http://www.veedi.com/files/mobile/github/integrationImages/image02.png)
 
 * Click on the “Outbid.prefab” file and insert the developrId and appId provided to you:
+
+**Make sure you change the defualt “0” values to your real developer and app ids**
+
+![](http://www.veedi.com/files/mobile/github/integrationImages/image00.png)
+
 
 ## Interstitial ads:
 
@@ -45,9 +63,9 @@ If you display interstitial ads in your app add this line at the start of your a
 ```js
 Outbid.loadInterstitial ();
 ```
+**you only have to call this once, ads will cache automatically from this point on**
 
 Show interstitial:
-
 
 ```js
 if (Outbid.isInterstitalAvailable ())
@@ -104,6 +122,12 @@ You can add second param which indicate which banner size to show:
 
 ```js
 Outbid.showBanner(OutbidBannerPositions.BOTTOM,OutbidBannerSizes.BANNER);
+```
+
+In order to hide the banner call:
+
+```js
+Outbid.hideBanner();
 ```
 
 ## (Optional) banner callbacks:
