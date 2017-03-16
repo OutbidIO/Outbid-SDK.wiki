@@ -3,7 +3,7 @@
 ## Prequisities
 
 * Unity 4 and above
-* Google play services included in the project Admob plugin
+* Google play services included in the project [Admob plugin](https://firebase.google.com/docs/admob/unity/start)
 
 
 ## Import outbid plugin
@@ -30,6 +30,10 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 ## sdk initialization
 
 * navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy:
+
+![Right click on your project Assets folder and click “import package” -> “Custom Package” Navigate to the downloaded “outbid.unityPackage” and click it](http://imgur.com/a/gQa6H)
+
+
 * Click on the “Outbid.prefab” file and insert the developrId and appId provided to you:
 
 ## Interstitial ads:
