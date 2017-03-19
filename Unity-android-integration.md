@@ -63,7 +63,7 @@ If you display interstitial ads in your app add this line few seconds after app 
 ```js
 Outbid.loadInterstitial ();
 ```
-**Important - making this call immediately at app start may result in failure to fetch ads**
+**IMPORTANT- making this call immediately at app start may result in failure to fetch ads**
 
 **you only have to call this once, ads will cache automatically from this point on**
 
