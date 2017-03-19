@@ -47,7 +47,7 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 
 ![](http://www.veedi.com/files/mobile/github/integrationImages/image01.png)
 
-* Click on the “Outbid.prefab” file and insert the developrId and appId provided to you:
+* Click on the “Outbid.prefab” file and insert the developrId and appId provided to you
 
 **Make sure you change the defualt “0” values to your real developer and app ids**
 
