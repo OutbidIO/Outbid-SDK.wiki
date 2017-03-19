@@ -45,7 +45,7 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 
 **The prefab will initiallize the outbid sdk**
 
-![](http://www.veedi.com/files/mobile/github/integrationImages/image02.png)
+![](http://www.veedi.com/files/mobile/github/integrationImages/image01.png)
 
 * Click on the “Outbid.prefab” file and insert the developrId and appId provided to you:
 
