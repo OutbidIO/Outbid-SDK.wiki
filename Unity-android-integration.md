@@ -105,12 +105,6 @@ public void onInterstitialClosed()
 
 ## Banner ads:
 
-// set object to receive banner callbacks
-
-```js
-Outbid.setBannerListener ("objectName");
-```
-
 To show a banner call this:
 
 ```js
@@ -131,6 +125,12 @@ Outbid.hideBanner();
 ```
 
 ## (Optional) banner callbacks:
+
+// set object to receive banner callbacks
+
+```js
+Outbid.setBannerListener ("objectName");
+```
 
 ```js
 //called when banner is loaded and displayed on screen
