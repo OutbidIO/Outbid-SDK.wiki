@@ -58,11 +58,12 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 
 Preload interstitial:
 
-If you display interstitial ads in your app add this line at the start of your app - this will Cache ads for later use:
+If you display interstitial ads in your app add this line few seconds after app start - this will Cache ads for later use:
 
 ```js
 Outbid.loadInterstitial ();
 ```
+**Important - making this call immediately at app start may result in failure to fetch ads**
 **you only have to call this once, ads will cache automatically from this point on**
 
 To actually display interstitial use this call:
