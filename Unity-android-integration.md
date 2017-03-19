@@ -65,7 +65,7 @@ Outbid.loadInterstitial ();
 ```
 **you only have to call this once, ads will cache automatically from this point on**
 
-Show interstitial:
+To actually display interstitial use this call:
 
 ```js
 if (Outbid.isInterstitalAvailable ())
