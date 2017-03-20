@@ -78,7 +78,7 @@ if (Outbid.isInterstitalAvailable ())
 
 ## (Optional) Interstitial callbacks:
 
-You can set the object which will receive callbacks about outbid ad load and presentation. if you dont set the object “Outbid” object will receive the callbacks and they will be catched by the “outbid.cs” script
+You can set which object of your unity project will receive callbacks regarding interstitial ad load and presentation. if you dont set the object “Outbid” object will receive the callbacks and they will be catched by the “outbid.cs” script
 
 set object to receive interstitial callbacks
 
