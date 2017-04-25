@@ -87,23 +87,23 @@ OutbidManager.getInstance().setInterstitialAdListener(new OBInterstitialAdListen
 ## Banner ads:
 
 Show banner:
-``````js
+```js
 OutbidManager.getInstance().showBanner(this,OutbidBannerPostition.BOTTOM);
 ```
 notice that the second param indicate what position in the screen to display the banner
 
 In order to specify banner type you can add third param to the call:
-``````js
+```js
 OutbidManager.getInstance().showBanner(this, OutbidBannerPostition.BOTTOM, OutbidBannerSizes.BANNER);
 ```
 
 Hide banner:
-``````js
+```js
 OutbidManager.getInstance().hideBanner(this);
 ```
 
 ## (Optional) banner callbacks:
-``````js
+```js
 OutbidManager.getInstance().setBannerListener(new OBBannerListener() {
    @Override
    public void onBannerLoaded() {
