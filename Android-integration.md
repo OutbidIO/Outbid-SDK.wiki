@@ -63,7 +63,7 @@ if(OutbidManager.getInstance().isInterstitialAvailable())
 
 
 ## (Optional) Interstitial callbacks:
-``````js
+```js
 OutbidManager.getInstance().setInterstitialAdListener(new OBInterstitialAdListener() {
    @Override
    public void onInterstitialLoaded() {
