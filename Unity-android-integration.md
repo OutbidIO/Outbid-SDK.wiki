@@ -41,7 +41,7 @@ android:configChanges="keyboardHidden|orientation|screenSize" />
 
 ## sdk initialization
 
-* navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy:
+* navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy tab of the first game scene:
 
 **The prefab will initiallize the outbid sdk**
 
