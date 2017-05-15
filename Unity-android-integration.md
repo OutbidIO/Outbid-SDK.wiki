@@ -31,14 +31,6 @@ Add the following permissions under the manifast tag (if they dont exist):
 <uses-permission android:name="ANDROID.PERMISSION.ACCESS_NETWORK_STATE"/>
 ```
 
-**Optional** If you have Facebook Audience ads in your project - make sure you add this activity under the application tag:
-
-```html
-<!-- Facebook audience -->
-<activity android:name="com.facebook.ads.AudienceNetworkActivity"
-android:configChanges="keyboardHidden|orientation|screenSize" />
-```
-
 ## sdk initialization
 
 * navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy tab of the first game scene:
