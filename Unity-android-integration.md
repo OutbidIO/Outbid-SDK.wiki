@@ -33,7 +33,7 @@ Add the following permissions under the manifast tag (if they dont exist):
 
 ## sdk initialization
 
-* navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy tab of the first game scene:
+* navigate to your project Assets\Plugins\outbid folder and drag and drop “Outbid.prefab” to your project hierarchy tab of your app first scene
 
 **The prefab will initiallize the outbid sdk**
 
