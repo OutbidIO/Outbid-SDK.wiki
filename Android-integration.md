@@ -116,19 +116,14 @@ OutbidManager.getInstance().setBannerListener(new OBBannerListener() {
    }
 });
 ```
-## Prefix banner positions:
-```
-
+## available banner positions:
+```js
 OutbidBannerPosition.TOP - middle top of the screen
-OutbidBannerPosition.TOP - middle top of the screen
-OutbidBannerPosition.TOP - middle top of the screen
-OutbidBannerPosition.TOP - middle top of the screen
-OutbidBannerPosition.TOP - middle top of the screen
-    public static int BOTTOM = 1;
-    public static int TOP_RIGHT = 2;
-    public static int TOP_LEFT = 3;
-    public static int BOTTOM_RIGHT = 4;
-    public static int BOTTOM_LEFT = 5;
+OutbidBannerPosition.TOP_RIGHT - right top of the screen
+OutbidBannerPosition.TOP_LEFT - left top of the screen
+OutbidBannerPosition.BOTTOM - middle bottom of screen
+OutbidBannerPosition.BOTTOM_RIGHT - right bottom of screen
+OutbidBannerPosition.BOTTOM_LEFT - left bottom of screen
 ```
 
 ## Monitor outbid flow:
