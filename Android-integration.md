@@ -116,6 +116,21 @@ OutbidManager.getInstance().setBannerListener(new OBBannerListener() {
    }
 });
 ```
+## Prefix banner positions:
+```
+
+OutbidBannerPosition.TOP - middle top of the screen
+OutbidBannerPosition.TOP - middle top of the screen
+OutbidBannerPosition.TOP - middle top of the screen
+OutbidBannerPosition.TOP - middle top of the screen
+OutbidBannerPosition.TOP - middle top of the screen
+    public static int BOTTOM = 1;
+    public static int TOP_RIGHT = 2;
+    public static int TOP_LEFT = 3;
+    public static int BOTTOM_RIGHT = 4;
+    public static int BOTTOM_LEFT = 5;
+```
+
 ## Monitor outbid flow:
 
 You can filter the log cat with “outbid” tag in order to monitor for sdk integration status and possible errors.
