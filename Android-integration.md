@@ -205,14 +205,30 @@ banner.loadAd(adRequest);
 
 When you want to hide the banner use this code:
 ```js
-bannerBottom.pause();
-bannerBottom.setVisibility(View.GONE); 
+if(banner!= null)
+{
+    bannerBottom.pause();
+    bannerBottom.setVisibility(View.GONE); 
+}
 ```
 
 When you wish to show the banner again make it visible again:
 ```js
-bannerBottom.resume();
-bannerBottom.setVisibility(View.VISIBLE); 
+if(banner!= null)
+{
+    bannerBottom.resume();
+    bannerBottom.setVisibility(View.VISIBLE); 
+}
+```
+
+When you no longer going to use the banner for example when the activity is destroyed call this to release banner resources:
+
+```js
+if(banner!= null)
+{
+    banner.setVisibility(View.GONE);
+    banner.destroy();
+}
 ```
 
 ## Monitor outbid flow:
