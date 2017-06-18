@@ -150,7 +150,7 @@ Second - obtain a banner view and an ad request instance:
 PublisherAdView banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
 PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
 ```
-Third - add banner callbacks and very importantly in failure to get a banner first time add the banner fallback option to ensure high fill-rate:
+Third - add banner callbacks:
 
 ```js
  banner.setAdListener(new AdListener() {
@@ -192,6 +192,7 @@ Third - add banner callbacks and very importantly in failure to get a banner fir
             });
 ```
 
+
 Lastly - load the banner and add it to your layout: 
 ```js
 LinearLayout adContainer = (LinearLayout) findViewById(R.id.banner_container);
@@ -200,6 +201,7 @@ adContainer.addView(banner);
 // Request an ad
 banner.loadAd(adRequest);
 ```
+**Notice that if the banner request fails first time there is another call to a fall back banner. This is very important in order to ensure high fill-rate and revenues**
 
 When you want to hide the banner use this code:
 ```js
