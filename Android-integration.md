@@ -126,6 +126,35 @@ OutbidBannerPosition.BOTTOM_RIGHT - right bottom of screen
 OutbidBannerPosition.BOTTOM_LEFT - left bottom of screen
 ```
 
+## Obtaining a Banner view and placing it in a layout xml:
+
+First - define a container for the banner in your layout xml file
+For example in order to display banner on bottom of the screen add this to your activity layout file:
+
+```js
+<LinearLayout
+android:id="@+id/banner_container"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_alignParentBottom="true"
+android:orientation="vertical"/>
+```
+
+Second - obtain a banner view and an ad request instance:
+```js
+PublisherAdView banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
+PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
+```
+
+Third - load the banner and add it to your layout: 
+```js
+LinearLayout adContainer = (LinearLayout) findViewById(R.id.banner_container);
+// Add the ad view to your activity layout
+adContainer.addView(banner );
+// Request an ad
+banner.loadAd(adRequest);
+```
+
 ## Monitor outbid flow:
 
 You can filter the log cat with “outbid” tag in order to monitor for sdk integration status and possible errors.
