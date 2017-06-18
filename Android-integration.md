@@ -128,7 +128,12 @@ OutbidBannerPosition.BOTTOM_LEFT - left bottom of screen
 
 ## Obtaining a Banner view and placing it in a layout xml:
 
+You can choose to integrate banner inside your existing layout in a custom position.
+
+for this purpose you can obtain a banner instance:
+
 First - define a container for the banner in your layout xml file
+
 For example in order to display banner on bottom of the screen add this to your activity layout file:
 
 ```js
@@ -145,14 +150,67 @@ Second - obtain a banner view and an ad request instance:
 PublisherAdView banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
 PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
 ```
+Third - add banner callbacks and very importantly in failure to get a banner first time add the banner fallback option to ensure high fill-rate:
 
-Third - load the banner and add it to your layout: 
+```js
+ banner.setAdListener(new AdListener() {
+                boolean retry = true;
+               @Override
+                public void onAdClosed() {
+                    super.onAdClosed();
+                }
+
+                @Override
+                public void onAdFailedToLoad(int i) {
+                    super.onAdFailedToLoad(i);
+                    if (retry) {
+                        Log.i(TAG, "banner failed to load - loading fb banner");
+                        PublisherAdRequest adRequest = OutbidManager.getInstance().getFBBannerAdRequest();
+                        retry = false;
+                        banner.loadAd(adRequest);
+                    } else {
+                        logMessage("fb banner failed");
+                    }
+                }
+
+                @Override
+                public void onAdLeftApplication() {
+                    super.onAdLeftApplication();
+                }
+
+                @Override
+                public void onAdOpened() {
+                    super.onAdOpened();
+                }
+
+                @Override
+                public void onAdLoaded() {
+                    super.onAdLoaded();
+                    logMessage("dynamic banner onAdLoaded");
+                    retry = true;
+                }
+            });
+```
+
+Lastly - load the banner and add it to your layout: 
 ```js
 LinearLayout adContainer = (LinearLayout) findViewById(R.id.banner_container);
 // Add the ad view to your activity layout
-adContainer.addView(banner );
+adContainer.addView(banner);
 // Request an ad
 banner.loadAd(adRequest);
+```
+
+When you want to hide the banner use this code:
+```js
+bannerBottom.pause();
+bannerBottom.setVisibility(View.GONE); 
+```
+
+When you wish to show the banner again make it visible again:
+```js
+bannerBottom.resume();
+bannerBottom.setVisibility(View.VISIBLE); 
 ```
 
 ## Monitor outbid flow:
