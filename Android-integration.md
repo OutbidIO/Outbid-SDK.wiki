@@ -178,7 +178,7 @@ banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
                             Log.i(TAG, "no fallback available aborting");
                         }
                     } else {
-                        logMessage("fb banner failed");
+                        Log.i(TAG, "fb banner failed");
                     }
                 }
 
