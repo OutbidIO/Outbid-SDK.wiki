@@ -214,7 +214,7 @@ adContainer.addView(banner);
 // Request an ad
 banner.loadAd(adRequest);
 ```
-** You should only attach the banner instance once to your banner container view.
+**You should only attach the banner instance once to your banner container view.
 
 When you want to hide the banner use this code:
 ```js
