@@ -198,14 +198,7 @@ banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
                     retry = true;
                 }
             });
-
-            LinearLayout adContainer = (LinearLayout) findViewById(R.id.banner_container_top);
-            // Add the ad view to your activity layout
-            adContainer.addView(banner);
-            // Request an ad
-            banner.loadAd(adRequest);
 ```
-
 
 Lastly - load the banner and add it to your layout: 
 ```js
