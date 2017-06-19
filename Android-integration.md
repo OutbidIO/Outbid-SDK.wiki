@@ -153,21 +153,30 @@ PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
 Third - add banner callbacks:
 
 ```js
- banner.setAdListener(new AdListener() {
+banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
+            PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
+            banner.setAdListener(new AdListener() {
                 boolean retry = true;
-               @Override
+                @Override
                 public void onAdClosed() {
                     super.onAdClosed();
                 }
-
                 @Override
-                public void onAdFailedToLoad(int i) {
+                public void onAdFailedToLoad(int i)
+                {
                     super.onAdFailedToLoad(i);
                     if (retry) {
                         Log.i(TAG, "banner failed to load - loading fb banner");
                         PublisherAdRequest adRequest = OutbidManager.getInstance().getFBBannerAdRequest();
-                        retry = false;
-                        banner.loadAd(adRequest);
+                        if(adRequest!=null)
+                        {
+                            retry = false;
+                            banner.loadAd(adRequest);
+                        }
+                        else
+                        {
+                            Log.i(TAG, "no fallback available aborting");
+                        }
                     } else {
                         logMessage("fb banner failed");
                     }
@@ -186,10 +195,15 @@ Third - add banner callbacks:
                 @Override
                 public void onAdLoaded() {
                     super.onAdLoaded();
-                    logMessage("dynamic banner onAdLoaded");
                     retry = true;
                 }
             });
+
+            LinearLayout adContainer = (LinearLayout) findViewById(R.id.banner_container_top);
+            // Add the ad view to your activity layout
+            adContainer.addView(banner);
+            // Request an ad
+            banner.loadAd(adRequest);
 ```
 
 
