@@ -150,7 +150,7 @@ Second - obtain a banner view and an ad request instance:
 PublisherAdView banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
 PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
 ```
-Third - add banner callbacks:
+Third - add banner callbacks (mandatory step):
 
 ```js
 banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
