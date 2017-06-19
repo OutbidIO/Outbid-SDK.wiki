@@ -145,10 +145,15 @@ android:layout_alignParentBottom="true"
 android:orientation="vertical"/>
 ```
 
-Second - obtain a banner view and an ad request instance:
+Second - declare and obtain a banner view and an ad request instance:
 ```js
-PublisherAdView banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
-PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
+PublisherAdView  banner;
+PublisherAdRequest adRequest;
+
+protected void onCreate(Bundle savedInstanceState) {
+...
+banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
+adRequest = OutbidManager.getInstance().getAdRequest();
 ```
 Third - add banner callbacks (mandatory step):
 
@@ -199,6 +204,7 @@ banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
                 }
             });
 ```
+**Notice that if the banner request fails first time there is another call to a fall back banner. This is very important in order to ensure high fill-rate and maximize revenues**
 
 Lastly - load the banner and add it to your layout: 
 ```js
@@ -208,7 +214,7 @@ adContainer.addView(banner);
 // Request an ad
 banner.loadAd(adRequest);
 ```
-**Notice that if the banner request fails first time there is another call to a fall back banner. This is very important in order to ensure high fill-rate and maximize revenues**
+** You should only attach the banner instance once to your banner container view.
 
 When you want to hide the banner use this code:
 ```js
