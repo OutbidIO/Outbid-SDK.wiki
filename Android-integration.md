@@ -201,7 +201,7 @@ adContainer.addView(banner);
 // Request an ad
 banner.loadAd(adRequest);
 ```
-**Notice that if the banner request fails first time there is another call to a fall back banner. This is very important in order to ensure high fill-rate and revenues**
+**Notice that if the banner request fails first time there is another call to a fall back banner. This is very important in order to ensure high fill-rate and maximize revenues**
 
 When you want to hide the banner use this code:
 ```js
