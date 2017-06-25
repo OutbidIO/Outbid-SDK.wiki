@@ -147,8 +147,8 @@ android:orientation="vertical"/>
 
 Second - declare and obtain a banner view and an ad request instance:
 ```js
-PublisherAdView  banner;
-PublisherAdRequest adRequest;
+com.google.android.gms.ads.doubleclick.PublisherAdView banner;
+com.google.android.gms.ads.doubleclick.PublisherAdRequest adRequest;
 
 protected void onCreate(Bundle savedInstanceState) {
 ...
