@@ -162,10 +162,12 @@ banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
             PublisherAdRequest adRequest = OutbidManager.getInstance().getAdRequest();
             banner.setAdListener(new AdListener() {
                 boolean retry = true;
+                // called when an ad is closed
                 @Override
                 public void onAdClosed() {
                     super.onAdClosed();
                 }
+                // called when an ad fail to load
                 @Override
                 public void onAdFailedToLoad(int i)
                 {
@@ -186,17 +188,17 @@ banner = OutbidManager.getInstance().getBanner(this, OutbidBannerSizes.BANNER);
                         Log.i(TAG, "fb banner failed");
                     }
                 }
-
+                // called when an ad is clicked
                 @Override
                 public void onAdLeftApplication() {
                     super.onAdLeftApplication();
                 }
-
+                // called when an ad is open
                 @Override
                 public void onAdOpened() {
                     super.onAdOpened();
                 }
-
+                // called when an ad is loaded
                 @Override
                 public void onAdLoaded() {
                     super.onAdLoaded();
