@@ -8,7 +8,7 @@
 
 ## Import outbid plugin
 
-* [Download](http://www.outbid.io/static/site/mobile_sdk/unity/v1_2/outbid.unitypackage) outbid unity package
+* [Download](http://www.outbid.io/static/site/mobile_sdk/unity/v1_4/outbid.unitypackage) outbid unity package
 * Import the package into your project
 
 **Right click on your project Assets folder and click “import package” -> “Custom Package”**
