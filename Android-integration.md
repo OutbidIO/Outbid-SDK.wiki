@@ -244,6 +244,15 @@ if(banner!= null)
 }
 ```
 
+## banner sizes:
+
+```js
+public static int BANNER = 0 ; // 320*50
+public static int MEDIUM_RECTANGLE = 1; // 300*250
+public static int FULL_BANNER = 2; // 468*60
+public static int LARGE_MOBILE_BANNER = 3; // 320*100
+```
+
 ## Monitor outbid flow:
 
 You can filter the log cat with “outbid” tag in order to monitor for sdk integration status and possible errors.
